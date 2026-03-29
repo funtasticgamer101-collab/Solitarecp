@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>RGB Solitaire</title>
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <header class="top-bar">
+            <div class="stats">
+                <span class="neon-text">TIME <span id="timer">00:00</span></span>
+            </div>
+            <div class="controls">
+                <button id="install-btn" class="rgb-button" style="display: none;">INSTALL PWA</button>
+                <button id="new-game-btn" class="rgb-button">NEW GAME</button>
+            </div>
+        </header>
+
+        <main id="game-board">
+            <div class="top-piles">
+                <div class="left-piles">
+                    <div id="stock" class="pile stock-pile"></div>
+                    <div id="waste" class="pile waste-pile"></div>
+                </div>
+                <div class="right-piles">
+                    <div id="foundation-0" class="pile foundation" data-suit="hearts"></div>
+                    <div id="foundation-1" class="pile foundation" data-suit="diamonds"></div>
+                    <div id="foundation-2" class="pile foundation" data-suit="clubs"></div>
+                    <div id="foundation-3" class="pile foundation" data-suit="spades"></div>
+                </div>
+            </div>
+
+            <div class="tableau-piles">
+                <div id="tableau-0" class="pile tableau"></div>
+                <div id="tableau-1" class="pile tableau"></div>
+                <div id="tableau-2" class="pile tableau"></div>
+                <div id="tableau-3" class="pile tableau"></div>
+                <div id="tableau-4" class="pile tableau"></div>
+                <div id="tableau-5" class="pile tableau"></div>
+                <div id="tableau-6" class="pile tableau"></div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js');
+            });
+        }
+    </script>
+</body>
+</html>
